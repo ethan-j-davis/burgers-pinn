@@ -220,7 +220,7 @@ window.Quarto = {
 <p><strong>How to use this notebook.</strong> Run the first two notebooks before this one. They save the exact solution (<code>burgers_exact_solution.npz</code>) and the trained weights (<code>pinn_burgers.pt</code>) that we load here.</p>
 <p><strong>Loading the results.</strong></p>
 <p>We load the exact solution, then rebuild the network and fill in its trained weights.</p>
-<div id="49167a5d" class="cell" data-execution_count="2">
+<div id="49167a5d" class="cell" data-execution_count="1">
 <details open="" class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -237,7 +237,7 @@ window.Quarto = {
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>model.load_state_dict(torch.load(<span class="st">'pinn_burgers.pt'</span>)) <span class="co"># load the trained model parameters</span></span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>model.<span class="bu">eval</span>() <span class="co"># set the model to evaluation mode</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="2">
+<div class="cell-output cell-output-display" data-execution_count="1">
 <pre><code>PINN(
   (net): Sequential(
     (0): Linear(in_features=2, out_features=20, bias=True)
@@ -267,7 +267,7 @@ window.Quarto = {
 <li>Printing the shapes is a quick check that the arrays line up before we trust the subtraction.</li>
 </ul>
 </details>
-<div id="f499cc79" class="cell" data-execution_count="4">
+<div id="f499cc79" class="cell" data-execution_count="2">
 <details open="" class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>T, X <span class="op">=</span> np.meshgrid(t_grid, x_grid, indexing<span class="op">=</span><span class="st">"ij"</span>) <span class="co"># create a meshgrid for plotting</span></span>
@@ -286,7 +286,7 @@ window.Quarto = {
 </div>
 <p><strong>The whole solution at once.</strong></p>
 <p>The first two panels show the exact solution and the PINN on the same color scale. The third shows the size of the error, <span class="math inline">\(|N(x,t) - u(x,t)|\)</span>. The dashed line marks <span class="math inline">\(t_b = 1/\pi\)</span>, when the shock forms.</p>
-<div id="14577872" class="cell" data-execution_count="7">
+<div id="14577872" class="cell" data-execution_count="3">
 <details open="" class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">18</span>, <span class="dv">5</span>), sharey<span class="op">=</span><span class="va">True</span>, layout<span class="op">=</span><span class="st">'constrained'</span>)</span>
@@ -297,7 +297,7 @@ window.Quarto = {
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>fig.colorbar(im, ax<span class="op">=</span>axes[:<span class="dv">2</span>], label<span class="op">=</span><span class="st">"u"</span>)</span>
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>im_err <span class="op">=</span> axes[<span class="dv">2</span>].pcolormesh(x_grid, t_grid, np.<span class="bu">abs</span>(error), shading<span class="op">=</span><span class="st">'auto'</span>, cmap<span class="op">=</span><span class="st">'magma'</span>)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>im_err <span class="op">=</span> axes[<span class="dv">2</span>].pcolormesh(x_grid, t_grid, np.<span class="bu">abs</span>(error), shading<span class="op">=</span><span class="st">'auto'</span>, cmap<span class="op">=</span><span class="st">'magma'</span>, vmin<span class="op">=</span><span class="dv">0</span>, vmax<span class="op">=</span><span class="dv">1</span>)</span>
 <span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>fig.colorbar(im_err, ax<span class="op">=</span>axes[<span class="dv">2</span>], label<span class="op">=</span><span class="st">'Error'</span>)</span>
 <span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">2</span>].set_title(<span class="st">'Error = |PINN - u_exact|'</span>)</span>
 <span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
@@ -316,11 +316,10 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>Away from the center, the two solutions are hard to tell apart. Before <span class="math inline">\(t_b\)</span> the error is modest and spread out. After <span class="math inline">\(t_b\)</span> it concentrates in a thin wedge that starts near <span class="math inline">\(x = 0\)</span> and widens with time.</p>
-<p>The wedge is the region between the PINN’s shock and the true one. Inside it, the exact solution still has its positive left value while the PINN has already jumped to its negative right value, so the error is almost the full height of the jump.</p>
+<p>The two solutions are hard to tell apart. Before <span class="math inline">\(t_b\)</span> the error is small and spread out around the center. After <span class="math inline">\(t_b\)</span> it concentrates in a thin line along the shock at <span class="math inline">\(x = 0\)</span>, and the rest of the domain is nearly error-free.</p>
 <p><strong>Profiles at fixed times.</strong></p>
 <p>Horizontal slices through the heat maps show the shape of the error more clearly. We take one time before the shock forms, one close to <span class="math inline">\(t_b\)</span>, and two after.</p>
-<div id="22b07849" class="cell" data-execution_count="8">
+<div id="22b07849" class="cell" data-execution_count="4">
 <details open="" class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>times <span class="op">=</span> [<span class="fl">0.2</span>, <span class="dv">1</span><span class="op">/</span>np.pi, <span class="fl">0.5</span>, <span class="fl">0.8</span>] <span class="co"># specific time instances for comparison</span></span>
@@ -346,12 +345,12 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>Two separate errors are visible:</p>
+<p>The PINN follows the exact solution closely and forms a steep front at <span class="math inline">\(x = 0\)</span>. Two small differences are visible:</p>
 <ul>
-<li><strong>The left hump is too low.</strong> At <span class="math inline">\(t = 0.2\)</span> the PINN peaks at about <span class="math inline">\(0.9\)</span>, while the exact solution reaches <span class="math inline">\(1\)</span>. The right hump is much closer to its true depth of <span class="math inline">\(-1\)</span>, so the PINN has lost the odd symmetry of the problem.</li>
-<li><strong>The shock is too far left.</strong> At <span class="math inline">\(t = 0.5\)</span> and <span class="math inline">\(t = 0.8\)</span> the PINN has a steep front of the right kind, but in the wrong place.</li>
+<li><strong>The humps are slightly too low.</strong> At <span class="math inline">\(t = 0.5\)</span> the PINN peaks at about <span class="math inline">\(0.96\)</span>, while the exact solution reaches <span class="math inline">\(1\)</span>.</li>
+<li><strong>The corners at the shock are rounded.</strong> The exact solution jumps, while the PINN passes through a thin, smooth layer. This is partly expected, since the PINN was trained on the viscous equation.</li>
 </ul>
-<p>These are probably connected. The Rankine-Hugoniot condition gives the shock speed as <span class="math inline">\(s = \frac{1}{2}(u_L + u_R)\)</span>, which is zero only if the two sides balance. At <span class="math inline">\(t = 0.5\)</span> the PINN has <span class="math inline">\(u_L \approx 0.88\)</span> and <span class="math inline">\(u_R \approx -0.96\)</span>, so its shock should move at about <span class="math inline">\(s \approx -0.04\)</span>. A low left hump should push the shock to the left, and that is what we see.</p>
+<p>The two humps are low by about the same amount, and this matters. The Rankine-Hugoniot condition gives the shock speed as <span class="math inline">\(s = \frac{1}{2}(u_L + u_R)\)</span>. At <span class="math inline">\(t = 0.5\)</span> the PINN has <span class="math inline">\(u_L \approx 0.96\)</span> and <span class="math inline">\(u_R \approx -0.96\)</span>, so <span class="math inline">\(s \approx 0\)</span> and its shock should stay where it is.</p>
 <p><strong>Error and shock location over time.</strong></p>
 <p>Finally, we reduce the comparison to a few numbers at each time. The <span class="math inline">\(L^2\)</span> norm <span class="math display">\[\|N(\cdot,t) - u(\cdot,t)\|_{L^2} = \left(\int_{-1}^{1} |N(x,t) - u(x,t)|^2 \, \mathrm{d}x\right)^{1/2}\]</span> measures the overall error, and the <span class="math inline">\(L^\infty\)</span> norm measures the worst error at any single point. To locate the PINN’s shock, we find where its solution crosses zero near the center.</p>
 <details>
@@ -366,7 +365,7 @@ window.Quarto = {
 <li><code>np.argmin(np.abs(...))</code> finds the position of the value closest to zero. This always picks a grid point, so the measured location moves in steps of <span class="math inline">\(0.005\)</span>, the grid spacing.</li>
 </ul>
 </details>
-<div id="c42745ae" class="cell" data-execution_count="9">
+<div id="c42745ae" class="cell" data-execution_count="5">
 <details open="" class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>dx <span class="op">=</span> x_grid[<span class="dv">1</span>] <span class="op">-</span> x_grid[<span class="dv">0</span>] <span class="co"># compute the spatial step size</span></span>
@@ -391,7 +390,8 @@ window.Quarto = {
 <span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_ylabel(<span class="st">'x'</span>)<span class="op">;</span> <span class="co"># set the y-axis label</span></span>
 <span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_title(<span class="st">'PINN shock location vs. time'</span>)<span class="op">;</span></span>
 <span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].legend() <span class="co"># add a legend to the second subplot</span></span>
-<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>plt.show() <span class="co"># display the plots</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_ylim(<span class="op">-</span><span class="fl">0.05</span>, <span class="fl">0.05</span>)</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>plt.show() <span class="co"># display the plots</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -401,15 +401,19 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p><strong>Left:</strong> The error is not zero at the start. The largest error at <span class="math inline">\(t = 0\)</span> is about <span class="math inline">\(0.15\)</span>, so the network does not fit the initial condition perfectly. As the shock forms, the <span class="math inline">\(L^\infty\)</span> error rises sharply to nearly <span class="math inline">\(2\)</span>, the full height of the jump. The <span class="math inline">\(L^2\)</span> error grows much more gently, because the region where the PINN is badly wrong is very narrow. For solutions with shocks, the <span class="math inline">\(L^\infty\)</span> norm says little beyond “the jump is not in exactly the right place,” and the <span class="math inline">\(L^2\)</span> norm is the fairer summary.</p>
-<p><strong>Right:</strong> The exact shock stays at <span class="math inline">\(x = 0\)</span>. The PINN’s zero crossing starts to drift before the shock has even formed and reaches <span class="math inline">\(x \approx -0.045\)</span> by <span class="math inline">\(t = 1\)</span>. After the shock forms, its average speed is about <span class="math inline">\(-0.05\)</span>, close to the <span class="math inline">\(-0.04\)</span> we estimated from Rankine-Hugoniot. The staircase shape comes from the grid spacing, not from the network.</p>
+<p>The PINN follows the exact solution closely and forms a steep front at <span class="math inline">\(x = 0\)</span>. Two small differences are visible:</p>
+<ul>
+<li><strong>The humps are slightly too low.</strong> At <span class="math inline">\(t = 0.5\)</span> the PINN peaks at about <span class="math inline">\(0.96\)</span>, while the exact solution reaches <span class="math inline">\(1\)</span>.</li>
+<li><strong>The corners at the shock are rounded.</strong> The exact solution jumps, while the PINN passes through a thin, smooth layer. This is partly expected, since the PINN was trained on the viscous equation.</li>
+</ul>
+<p>The two humps are low by about the same amount, and this matters. The Rankine-Hugoniot condition gives the shock speed as <span class="math inline">\(s = \frac{1}{2}(u_L + u_R)\)</span>. At <span class="math inline">\(t = 0.5\)</span> the PINN has <span class="math inline">\(u_L \approx 0.96\)</span> and <span class="math inline">\(u_R \approx -0.96\)</span>, so <span class="math inline">\(s \approx 0\)</span> and its shock should stay where it is.</p>
 <p><strong>Results.</strong></p>
-<p>A network with only 1341 weights, given the equation, the initial condition, and the boundary condition (but no solution data) recovered the main features of Burgers’ equation. It follows the smooth solution closely over most of the domain and forms a steep front at about the right time.</p>
-<p>Its main failure is the <em>position</em> of the shock, not its shape. The front drifts left by about <span class="math inline">\(0.045\)</span> over the time interval, while the true shock does not move. This small shift dominates the error after <span class="math inline">\(t_b\)</span>. It is also consistent with the Rankine-Hugoniot condition: the network underestimates the left hump, the two sides of the shock no longer balance, and the front moves.</p>
+<p>A network with only 1341 weights, given the equation, the initial condition, and the boundary condition (but no solution data), recovered the main features of Burgers’ equation. It follows the smooth solution closely, forms a steep front at about the right time, and keeps that front at <span class="math inline">\(x = 0\)</span> to within one grid point.</p>
+<p>The remaining error is concentrated at the shock. The PINN replaces the jump with a thin, smooth layer and slightly underestimates the height of the wave on both sides.</p>
 <p><strong>Limitations.</strong></p>
-<p>These numbers describe one training run: a small network, 5000 steps of Adam, one random seed, and collocation points spread evenly over the domain. The loss was still falling when training stopped. The drift should be read as the error of this particular network, not as a limit on what PINNs can do.</p>
+<p>These numbers describe one training run: a small network, 5000 steps of Adam, and collocation points spread evenly over the domain. The outcome depends on the random starting weights. An earlier run with the same settings reached a higher loss and let the shock drift left by about <span class="math inline">\(0.045\)</span>, because its left hump was too low and the two sides of the shock did not balance. A low training loss does not guarantee that the shock is in the right place.</p>
 <p><strong>What this shows.</strong></p>
-<p>The method of characteristics gives the exact answer here, and it explains <em>why</em> the shock forms and where it goes. The PINN needed none of that analysis, but we needed the analysis to recognize its mistake. A steep front in a plausible place looks convincing until there is an exact solution to check it against.</p>
+<p>The method of characteristics gives the exact answer here, and it explains <em>why</em> the shock forms and where it goes. The PINN needed none of that analysis, but we needed it to judge the result. A steep front in a plausible place looks convincing whether or not it is correct, and only the exact solution can tell the two apart.</p>
 
 
 
@@ -487,7 +491,7 @@ window.Quarto = {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/ethan-j-davis\.github\.io\/burgers-pinn\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

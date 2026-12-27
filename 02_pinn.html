@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Implenting a PINN. ## – Burgers’ Equation: Exact vs.&nbsp;Neural Network</title>
+<title>Implementing a PINN. – Burgers’ Equation: Exact vs.&nbsp;Neural Network</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -192,7 +192,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Implenting a PINN. ##</h1>
+<h1 class="title">Implementing a PINN.</h1>
 </div>
 
 
@@ -245,7 +245,7 @@ window.Quarto = {
 </div>
 </div>
 <p><strong>The network.</strong></p>
-<p><strong>The network.</strong> The network takes a point <span class="math inline">\((x,t)\)</span> and returns one number, its guess for <span class="math inline">\(u(x,t)\)</span>. It alternates affine maps <span class="math inline">\(z \mapsto Wz + b\)</span>, whose entries <span class="math inline">\(W\)</span> and <span class="math inline">\(b\)</span> are the trainable weights, with the nonlinear function <span class="math inline">\(\tanh\)</span>. The whole network is the composition: <span class="math display">\[ \text{Linear} \quad \to \quad \tanh \quad \to \quad \text{Linear} \quad \to \quad \tanh \quad \to \quad \cdots \quad \to \quad \text{Linear}. \]</span></p>
+<p>The network takes a point <span class="math inline">\((x,t)\)</span> and returns one number, its guess for <span class="math inline">\(u(x,t)\)</span>. It alternates affine maps <span class="math inline">\(z \mapsto Wz + b\)</span>, whose entries <span class="math inline">\(W\)</span> and <span class="math inline">\(b\)</span> are the trainable weights, with the nonlinear function <span class="math inline">\(\tanh\)</span>. The whole network is the composition: <span class="math display">\[ \text{Linear} \quad \to \quad \tanh \quad \to \quad \text{Linear} \quad \to \quad \tanh \quad \to \quad \cdots \quad \to \quad \text{Linear}. \]</span></p>
 <p>We should have 1341 parameters: <span class="math display">\[\underbrace{(2 \cdot 20 + 20)}_{\text{input layer: } \mathbb{R}^2\to\mathbb{R}^{20}} + \underbrace{3(20 \cdot 20 + 20)}_{3 \text{ hidden layers: } \mathbb{R}^{20}\to\mathbb{R}^{20}} + \underbrace{(20 + 1)}_{\text{output layer: }\mathbb{R}^{20}\to\mathbb{R}} = 1341\]</span></p>
 <details>
 <summary>
@@ -487,7 +487,7 @@ step  5000 | loss 2.22e-03 | pde 1.52e-03 | ic 6.82e-04 | bc 1.48e-05</code></pr
 </div>
 </div>
 <p>The loss falls by about two orders of magnitude. The brief spikes are steps where Adam overshoots and then recovers.</p>
-<p>The solution has the right structure: the two halves of the wave steepen toward the middle and meet in a thin layer. That layer should stay at <span class="math inline">\(x = 0\)</span>, but here it drifts to the left. We measure this in <em>03_comparison.ipynb</em>.</p>
+<p>The solution has the right structure: the two halves of the wave steepen toward the middle and meet in a thin layer at <span class="math inline">\(x = 0\)</span>. We measure how accurate it is in <em>03_comparison.ipynb</em>.</p>
 
 
 
@@ -565,7 +565,7 @@ step  5000 | loss 2.22e-03 | pde 1.52e-03 | ic 6.82e-04 | bc 1.48e-05</code></pr
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/ethan-j-davis\.github\.io\/burgers-pinn\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

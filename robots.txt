@@ -1,0 +1,1 @@
+Sitemap: https://ethan-j-davis.github.io/burgers-pinn/sitemap.xml

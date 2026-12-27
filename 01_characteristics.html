@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Solving Burgers’ Equation via Characteristics ## – Burgers' Equation: Exact vs. Neural Network</title>
+<title>Solving Burgers’ Equation via Characteristics – Burgers' Equation: Exact vs. Neural Network</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -192,7 +192,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Solving Burgers’ Equation via Characteristics ##</h1>
+<h1 class="title">Solving Burgers’ Equation via Characteristics</h1>
 </div>
 
 
@@ -211,12 +211,12 @@ window.Quarto = {
 
 <p><strong>What this notebook does.</strong> We use Python’s libraries to compute the entropy solution of inviscid Burgers’ equation: <span class="math display">\[ u_t + u u_x = 0.\]</span></p>
 <p>This is a <em>quasilinear</em> partial differential equation.</p>
-<p>The <em>method of characteristics</em> uses the initial data <span class="math inline">\(u(x, 0) = f(x)\)</span> and the characteristic equations: <span class="math display">\[ \frac{\mathrm{d}x}{\mathrm{d}t} = u, \quad \frac{\mathrm{d}u}{\mathrm{d}t} = 0,\]</span> to compute the value of <span class="math inline">\(u(x,t)\)</span> for general <span class="math inline">\((x,t)\)</span>. The fact that <span class="math inline">\(\frac{\mathrm{d}u}{\mathrm{d}t} = 0\)</span> tells us that <span class="math inline">\(u\)</span> stays constant along straight lines <span class="math inline">\(x = u(x_0) t + x_0\)</span>, where <span class="math inline">\(x_0\)</span> is the starting position at <span class="math inline">\(t = 0\)</span>. These are called the characteristic curves (lines).</p>
+<p>The <em>method of characteristics</em> uses the initial data <span class="math inline">\(u(x, 0) = u_0(x)\)</span> and the characteristic equations: <span class="math display">\[ \frac{\mathrm{d}x}{\mathrm{d}t} = u, \quad \frac{\mathrm{d}u}{\mathrm{d}t} = 0,\]</span> to compute the value of <span class="math inline">\(u(x,t)\)</span> for general <span class="math inline">\((x,t)\)</span>. The fact that <span class="math inline">\(\frac{\mathrm{d}u}{\mathrm{d}t} = 0\)</span> tells us that <span class="math inline">\(u\)</span> stays constant along straight lines <span class="math inline">\(x = u_0(x_0) t + x_0\)</span>, where <span class="math inline">\(x_0\)</span> is the starting position at <span class="math inline">\(t = 0\)</span>. These are called the characteristic curves (lines).</p>
 <p>Faster moving waves behind slower moving waves cause characteristics to intersect, creating multivalued solutions where <span class="math inline">\(u_x\)</span> blows up – this is called a <em>gradient catastrophe</em>, and a shock forms at the moment of blow up.</p>
 <p>What makes it solvable after the blow up is the following conservation law: <span class="math display">\[u_t + \left(\frac{1}{2}u^2\right)_x = 0.\]</span></p>
 <p>The <em>Rankine-Hugoniot jump condition</em> requires that a shock separating the left state <span class="math inline">\(u_L\)</span> from the right state <span class="math inline">\(u_R\)</span> must have a speed of <span class="math display">\[ s = \frac{u_L + u_R}{2}.\]</span> Enforcing this jump condition along with <span class="math inline">\(u_L &gt; s &gt; u_R\)</span> produces what is called the <em>entropy solution</em>.</p>
 <p>In the event that the characteristics don’t run into the shocks (i.e., it is not true that <span class="math inline">\(u_L &gt; s &gt; u_R\)</span>), we replace the unphysical expansion shocks with <em>rarefraction fans</em>. This is outside the scope of this notebook.</p>
-<p><strong>How to use this notebook.</strong> Run each cell in order. Save the heat map at the end for comparison in the next notebook: TBD, in which a PINN machine learning algorithm is implemented to predict the shock.</p>
+<p><strong>How to use this notebook.</strong> Run each cell in order. Save the heat map at the end for comparison in the next notebook: <em>02_pinn.ipynb</em>, in which a PINN machine learning algorithm is implemented to predict the shock.</p>
 <p><strong>Imports</strong>.</p>
 <div id="a65f3d56" class="cell" data-execution_count="2">
 <details open="" class="code-fold">
@@ -278,7 +278,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p><strong>Why <span class="math inline">\(1/\pi\)</span>?</strong> Two neighboring characteristics meet when <span class="math inline">\(\frac{\partial x }{\partial x_0} = 1 + u'_0(x_0) t = 0.\)</span> This happens first where u’_0 is most negative. Here, <span class="math inline">\(u'_0 = -\pi \cos(\pi x_0)\)</span>, which is <span class="math inline">\(-\pi\)</span> at <span class="math inline">\(x_0 = 0\)</span>, so <span class="math inline">\(t_b = 1/\pi\)</span>.</p>
+<p><strong>Why <span class="math inline">\(1/\pi\)</span>?</strong> Two neighboring characteristics meet when <span class="math inline">\(\frac{\partial x }{\partial x_0} = 1 + u'_0(x_0) t = 0.\)</span> This happens first where <span class="math inline">\(u'_0\)</span> is most negative. Here, <span class="math inline">\(u'_0 = -\pi \cos(\pi x_0)\)</span>, which is <span class="math inline">\(-\pi\)</span> at <span class="math inline">\(x_0 = 0\)</span>, so <span class="math inline">\(t_b = 1/\pi\)</span>.</p>
 <p><strong>Solution Profiles</strong>. Each point <span class="math inline">\(x_0\)</span> carries the value <span class="math inline">\(u_0(x_0)\)</span> to the position <span class="math inline">\(x_0 + u_0(x_0)t\)</span>. So instead of solving <span class="math inline">\(u(x,t)\)</span>, we plot the parametric curve <span class="math inline">\((x_0+u_0(x_0)t, u_0(x_0))\)</span>.</p>
 <div id="d8b07aea" class="cell" data-execution_count="9">
 <details open="" class="code-fold">
@@ -470,7 +470,7 @@ window.Quarto = {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/ethan-j-davis\.github\.io\/burgers-pinn\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
