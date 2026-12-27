@@ -401,12 +401,8 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>The PINN follows the exact solution closely and forms a steep front at <span class="math inline">\(x = 0\)</span>. Two small differences are visible:</p>
-<ul>
-<li><strong>The humps are slightly too low.</strong> At <span class="math inline">\(t = 0.5\)</span> the PINN peaks at about <span class="math inline">\(0.96\)</span>, while the exact solution reaches <span class="math inline">\(1\)</span>.</li>
-<li><strong>The corners at the shock are rounded.</strong> The exact solution jumps, while the PINN passes through a thin, smooth layer. This is partly expected, since the PINN was trained on the viscous equation.</li>
-</ul>
-<p>The two humps are low by about the same amount, and this matters. The Rankine-Hugoniot condition gives the shock speed as <span class="math inline">\(s = \frac{1}{2}(u_L + u_R)\)</span>. At <span class="math inline">\(t = 0.5\)</span> the PINN has <span class="math inline">\(u_L \approx 0.96\)</span> and <span class="math inline">\(u_R \approx -0.96\)</span>, so <span class="math inline">\(s \approx 0\)</span> and its shock should stay where it is.</p>
+<p><strong>Left:</strong> The error is not zero at the start. The largest error at <span class="math inline">\(t = 0\)</span> is about <span class="math inline">\(0.06\)</span>, so the network does not fit the initial condition perfectly. As the shock forms, the <span class="math inline">\(L^\infty\)</span> error rises sharply to about <span class="math inline">\(0.8\)</span>, then falls as the shock weakens. The <span class="math inline">\(L^2\)</span> error stays below <span class="math inline">\(0.1\)</span> throughout, because the region where the PINN is badly wrong is very narrow. Next to a jump, even a tiny difference in shape gives a large pointwise error, so the <span class="math inline">\(L^2\)</span> norm is the fairer summary.</p>
+<p><strong>Right:</strong> The exact shock stays at <span class="math inline">\(x = 0\)</span>. The PINN’s zero crossing never moves more than one grid point, <span class="math inline">\(0.005\)</span>, away from it. That is the smallest shift this measurement can detect, so the PINN has placed the shock correctly to within the resolution of the grid.</p>
 <p><strong>Results.</strong></p>
 <p>A network with only 1341 weights, given the equation, the initial condition, and the boundary condition (but no solution data), recovered the main features of Burgers’ equation. It follows the smooth solution closely, forms a steep front at about the right time, and keeps that front at <span class="math inline">\(x = 0\)</span> to within one grid point.</p>
 <p>The remaining error is concentrated at the shock. The PINN replaces the jump with a thin, smooth layer and slightly underestimates the height of the wave on both sides.</p>
