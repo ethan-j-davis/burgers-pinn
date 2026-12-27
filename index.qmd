@@ -1,0 +1,10 @@
+---
+title: "Can a neural network find a shock wave?"
+author: "Ethan Davis"
+---
+
+Burgers' equation, $u_t + u u_x = 0$, is one of the simplest equations whose smooth solutions can steepen, break and form a shock. This project solves it in two ways and compares the results.
+
+1. [**Exact solution.**](01_characteristics.ipynb) The method of characteristics shows when and where the shock forms.
+2. [**Neural network.**](02_pinn.ipynb) A physics-informed neural network (PINN), built in PyTorch, learns the solution from the equation and its initial and boundary conditions alone.
+3. [**Comparison.**](03_comparison.ipynb) The network forms a steep front but puts it in slightly the wrong place. The theory of shocks helps explain why.

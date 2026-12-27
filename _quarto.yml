@@ -1,0 +1,28 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - 01_characteristics.ipynb
+    - 02_pinn.ipynb
+    - 03_comparison.ipynb
+
+website:
+  title: "Burgers' Equation: Exact vs. Neural Network"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Overview
+      - href: 01_characteristics.ipynb
+        text: 1. Exact solution
+      - href: 02_pinn.ipynb
+        text: 2. Neural network
+      - href: 03_comparison.ipynb
+        text: 3. Comparison
+  page-navigation: true
+
+format:
+  html:
+    theme: cosmo
+    toc: false
+    code-fold: show
