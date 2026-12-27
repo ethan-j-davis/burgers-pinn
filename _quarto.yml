@@ -17,12 +17,18 @@ website:
         text: 1. Exact solution
       - href: 02_pinn.ipynb
         text: 2. Neural network
-      - href: 03_comparison.ipynb
+            - href: 03_comparison.ipynb
         text: 3. Comparison
+    right:
+      - text: "← All projects"
+        href: https://ethan-j-davis.github.io/projects/
   page-navigation: true
 
 format:
   html:
-    theme: cosmo
+    theme:
+      light: [cosmo, light.scss]
+      dark: [darkly, dark.scss]
+    include-in-header: theme-sync.html
     toc: false
     code-fold: show

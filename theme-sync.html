@@ -1,0 +1,16 @@
+<script>
+(function () {
+  // Read the light/dark choice saved by the main website.
+  const choice = localStorage.getItem("theme");
+  const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const dark = choice === "dark" || (choice !== "light" && systemDark);
+  localStorage.setItem("quarto-color-scheme", dark ? "alternate" : "default");
+
+  // When the toggle is clicked here, save the choice for the main website too.
+  document.addEventListener("click", function (event) {
+    if (!event.target.closest(".quarto-color-scheme-toggle")) return;
+    const nowDark = document.body.classList.contains("quarto-dark");
+    localStorage.setItem("theme", nowDark ? "dark" : "light");
+  });
+})();
+</script>
