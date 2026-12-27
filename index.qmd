@@ -7,4 +7,4 @@ Burgers' equation, $u_t + u u_x = 0$, is one of the simplest equations whose smo
 
 1. [**Exact solution.**](01_characteristics.ipynb) The method of characteristics shows when and where the shock forms.
 2. [**Neural network.**](02_pinn.ipynb) A physics-informed neural network (PINN), built in PyTorch, learns the solution from the equation and its initial and boundary conditions alone.
-3. [**Comparison.**](03_comparison.ipynb) The network forms a steep front but puts it in slightly the wrong place. The theory of shocks helps explain why.
+3. [**Comparison.**](03_comparison.ipynb) The network finds the shock in the right place but smooths out the jump. The theory of shocks tells us how to check it.
